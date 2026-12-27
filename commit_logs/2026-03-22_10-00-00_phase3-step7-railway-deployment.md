@@ -93,7 +93,7 @@ Deployed FitPal to Railway as a production service with 4 services: LangGraph Ag
 | Variable | Purpose |
 |---|---|
 | `BOT_TOKEN` | Telegram bot token |
-| `BOT_PASSPHRASE` | Invite code (`fitpal-2026`) |
+| `BOT_PASSPHRASE` | Invite code (`<BOT_PASSPHRASE>`) |
 | `BOT_PASSWORD_SEED` | HMAC seed for synthetic passwords |
 | `BOT_PORT` | `8080` |
 | `PORT` | `8080` |
