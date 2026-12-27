@@ -116,3 +116,21 @@ Tasks, PRs, plan docs, other ADRs.
 - **Detail**: [full record](0005-split-user-intent-from-pipeline-stage.md)
 - **Conversation**: [[brain/conversations_beckups/2026-05-11_split-user-intent-from-pipeline-stage]] *(to be backed up)*
 - **Related**: ADR-0004 (substate pattern this extends); `docs/plans/split-user-intent-from-pipeline-stage.md`; `brain/planning/query-food-info-routing-latent-bug.md`; `src/agents/state.py`; `src/agents/nutritionist.py`; `src/agents/nodes/input_node.py`; `src/agents/nodes/response_node.py`; `prompts/response_generator.md`; `tests/unit/test_intent_stage_invariants.py`; `tests/graph_api/test_graph_flows.py`
+
+### ADR-0006: Estimate off-menu foods with the LLM and save them on commit
+
+- **Status**: Accepted (2026-12-27, records decisions made 2026-03-03 and 2026-03-07) · revisit when duplicate or inaccurate estimates cause wrong totals for a real user, or when estimates need to be shared between users
+- **Area**: data, llm
+- **One-liner**: When a food is not in the database, the LLM estimates its macros, and a user-scoped `FoodItem` with `source="estimated"` is created only after the user confirms.
+- **Trade-off**: An inaccurate or duplicate estimate can be saved and reused, in exchange for being able to log any food.
+- **Detail**: [full record](0006-estimate-off-menu-foods-persist-on-commit.md)
+- **Related**: `docs/plans/hitl-batch-confirmation-and-off-menu.md`; `docs/plans/estimated-food-item-persistence.md`; `src/agents/nodes/calculate_macros_node.py`; `src/agents/nodes/commit_node.py`; `src/services/food_service.py`
+
+### ADR-0007: Shared secret between the bot and the LangGraph server
+
+- **Status**: Accepted (2026-12-27, records a decision made 2026-03-23) · revisit when another client needs the server, when it needs a public URL, or when we move to a plan that includes custom auth
+- **Area**: auth, deploy
+- **One-liner**: The bot authenticates to the LangGraph server with a shared secret in the `X-Internal-Token` header and passes `user_id` in the request context, instead of sending a user JWT.
+- **Trade-off**: The server trusts the `user_id` the bot sends, in exchange for running on the free self-hosted plan without an enterprise license.
+- **Detail**: [full record](0007-shared-secret-between-bot-and-server.md)
+- **Related**: ADR-0001; `docs/plans/remove-auth-pass-user-id-via-config.md`; `src/security/internal_auth_middleware.py`; `src/security/webapp.py`; `bot/gateway.py`; `langgraph.production.json`

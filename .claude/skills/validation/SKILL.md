@@ -142,5 +142,5 @@ These flows must never lose test coverage. Verify these specifically after any c
     - **Bad**: Shortcuts, misunderstandings.
 3.  **Root Cause**: Why did bad divergences happen?
 4.  **Improve**:
-    - Update `CLAUDE.md` with new patterns or rules discovered.
+    - Record new patterns or rules in the matching file in `docs/patterns/`.
     - Update relevant skill files in `.claude/skills/` with clarifications.
