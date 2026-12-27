@@ -330,7 +330,7 @@ Set all required env vars for the Telegram bot service.
   | Variable | Value | Notes |
   |---|---|---|
   | `BOT_TOKEN` | `8057...` | From BotFather |
-  | `BOT_PASSPHRASE` | `fitpal-2026` | Invite code for new users |
+  | `BOT_PASSPHRASE` | `<BOT_PASSPHRASE>` | Invite code for new users |
   | `BOT_PASSWORD_SEED` | `96ab35b...` | HMAC seed for synthetic passwords |
   | `BOT_PORT` | `8080` | Port the bot listens on |
   | `WEBHOOK_BASE_URL` | `https://fitpal-bot-xxx.up.railway.app` | Public URL from Task 9 |
@@ -372,7 +372,7 @@ The bot's `on_startup` handler automatically sets the webhook URL when it starts
 
 - **IMPLEMENT**: Check webhook status via Telegram Bot API:
   ```bash
-  curl https://api.telegram.org/bot8057226198:AAEz39wYuC_VHQYmGDq3qjAFitILIWpoAvc/getWebhookInfo
+  curl https://api.telegram.org/bot<BOT_TOKEN>/getWebhookInfo
   ```
 - **EXPECTED RESPONSE**: JSON with `url` matching your bot's public URL + webhook path, and `last_error_date` should be empty or old.
 - **GOTCHA**: If the webhook URL is wrong or not set, the bot's `on_startup` function failed. Check Railway logs for the fitpal-bot service.
@@ -385,7 +385,7 @@ Test the first-time user flow.
 - **IMPLEMENT**:
   1. Open Telegram, search for your bot by username (e.g., @fitpal_nutrition_bot)
   2. Send any message → should get "Send the invite code to get started."
-  3. Send the passphrase: `fitpal-2026`
+  3. Send the passphrase: `<BOT_PASSPHRASE>`
   4. Should get: "Welcome to FitPal! You can start logging food now."
 - **VALIDATE**: Check Supabase Auth dashboard — a new user should appear with email `<chat_id>@telegram.fitpal.bot`
 - **VALIDATE**: Check Railway logs for fitpal-bot — should show "User registered" or "Signed in existing user"
