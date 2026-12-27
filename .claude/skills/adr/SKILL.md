@@ -128,10 +128,6 @@ Do NOT auto-commit. Do NOT run validation. The user decides when to commit.
 - **Related links use inline paths, not wikilinks** (unless pointing into `brain/`, where wikilinks work).
 - **Do not use emoji.** Do not use exclamation points. The tone is sober and lasting.
 
-## Interaction with sync-context
-
-This skill does not update `CLAUDE.md`. If the Reference Table in `CLAUDE.md` needs to point at `docs/adr/DECISIONS.md`, that is `sync-context`'s job. Mention it in the hand-off only if no reference currently exists.
-
 ## Edge cases
 
 - **User invokes /adr then realizes the decision isn't firm yet** — stop. Suggest reverting to discussion or using `plan-feature`. Do not write a speculative ADR.
